@@ -1,0 +1,13 @@
+# Never publish: ACFE course materials and the protected content (it lives in Supabase)
+materials/
+content/
+
+# Secrets
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+
+node_modules/
+dist/
+*.log

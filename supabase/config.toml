@@ -1,0 +1,13 @@
+# Supabase CLI project settings (only what this project needs)
+project_id = "cfe"
+
+# These functions are called without a logged-in user, so JWT checks are off.
+# login: username + password; approval: secret token from the admin email; admin-notify: secret header from the database.
+[functions.login]
+verify_jwt = false
+
+[functions.approval]
+verify_jwt = false
+
+[functions.admin-notify]
+verify_jwt = false
