@@ -56,6 +56,22 @@ export function startTopicTest(chapterId: string) {
   go('quiz');
 }
 
+/** Exam tips page: body is the "tricks" row of the explanations table. */
+export function Tricks() {
+  const lang = useExplLang();
+  const text = explanationOf('tricks', lang);
+  return (
+    <Page title="Tricks" back="">
+      <LangToggle />
+      {text ? (
+        <Markdown text={text} />
+      ) : (
+        <p className="note">{lang === 'az' ? 'Tricks hələ hazır deyil.' : 'I tricks non sono ancora pronti.'}</p>
+      )}
+    </Page>
+  );
+}
+
 export function Learn({ chapterId, withTest }: { chapterId: string; withTest?: boolean }) {
   const lang = useExplLang();
   const ch = chapterById(chapterId);

@@ -1,7 +1,7 @@
 import { useRoute } from './router';
 import { Home } from './screens/Home';
 import { ExamPicker, ExamIntro } from './screens/Exam';
-import { ChapterList, Learn } from './screens/Topics';
+import { ChapterList, Learn, Tricks } from './screens/Topics';
 import { Quiz } from './screens/Quiz';
 import { Result } from './screens/Result';
 import { History } from './screens/History';
@@ -31,6 +31,8 @@ function Screens() {
       return <Quiz />;
     case 'result':
       return <Result attemptId={a} />;
+    case 'tricks':
+      return <Tricks />;
     case 'history':
       return <History />;
     case 'profile':

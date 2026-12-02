@@ -83,7 +83,8 @@ for (const lang of LANGS) {
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
     const chapter = f.replace(/\.md$/, '');
-    if (!chapterIds.has(chapter)) {
+    // "tricks" = the exam tips page (Tricks in the main menu), not a chapter
+    if (!chapterIds.has(chapter) && chapter !== 'tricks') {
       console.warn(`Skipping ${lang}/${f}: unknown chapter id`);
       continue;
     }

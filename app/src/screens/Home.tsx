@@ -8,6 +8,7 @@ const MENU = [
   { href: 'mini', title: 'Mini Exam', sub: '30 / 30 / 18 questions, same pace as the exam', icon: '⏱️' },
   { href: 'topics', title: 'Topic Questions', sub: 'Take a topic test, theory below', icon: '🎯' },
   { href: 'learn', title: 'Easy Explanation of Topics', sub: 'Simple explanations with examples', icon: '💡' },
+  { href: 'tricks', title: 'Tricks', sub: 'Shortcuts and patterns to read before the exam', icon: '🧠' },
   { href: 'history', title: 'Your History', sub: 'Attempts, weak topics, mistakes, progress', icon: '📈' },
 ];
 
