@@ -91,6 +91,7 @@ export function Result({ attemptId }: { attemptId?: string }) {
               )}
               {q.why && <p className="small">{q.why}</p>}
               {q.ref && <p className="muted small">📖 {q.ref}</p>}
+              {q.uncertain && <p className="unverified small">⚠ Answer not verified on official sources</p>}
             </div>
           );
         })}

@@ -163,6 +163,7 @@ export function Quiz() {
               <strong>{chosen === q.answer ? 'Correct ✓' : `Wrong ✗ — correct answer: ${q.type === 'mc' ? String.fromCharCode(65 + q.answer) + '. ' : ''}${q.options[q.answer]}`}</strong>
               {q.why && <p>{q.why}</p>}
               {q.ref && <p className="muted small">📖 {q.ref}</p>}
+              {q.uncertain && <p className="unverified small">⚠ Answer not verified on official sources</p>}
             </div>
           )}
         </div>
