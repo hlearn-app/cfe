@@ -69,26 +69,26 @@ export function Learn({ chapterId, withTest }: { chapterId: string; withTest?: b
       <p className="muted small">
         {sectionById(ch.section)?.title} · Workbook p. {ch.wbPage}
       </p>
-      <LangToggle label={false} />
-      {text ? (
-        <Markdown text={text} />
-      ) : (
-        <p className="note">{lang === 'az' ? 'Bu mövzunun izahı hələ hazır deyil.' : 'La spiegazione di questo tema non è ancora pronta.'}</p>
-      )}
       {withTest && (
-        <div className="card final-test">
-          <h3>Final test</h3>
+        <div className="card topic-test">
+          <h3>Topic test</h3>
           {n ? (
             <>
               <p className="muted">{n} questions · answer and explanation after each question</p>
               <button className="btn primary block" onClick={() => startTopicTest(ch.id)}>
-                Start final test
+                Start topic test
               </button>
             </>
           ) : (
             <p className="muted">No questions for this topic yet.</p>
           )}
         </div>
+      )}
+      <LangToggle label={false} />
+      {text ? (
+        <Markdown text={text} />
+      ) : (
+        <p className="note">{lang === 'az' ? 'Bu mövzunun izahı hələ hazır deyil.' : 'La spiegazione di questo tema non è ancora pronta.'}</p>
       )}
     </Page>
   );

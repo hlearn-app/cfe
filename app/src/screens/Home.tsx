@@ -6,7 +6,7 @@ import { LangToggle } from '../components/LangToggle';
 const MENU = [
   { href: 'exam', title: 'Exam Simulation', sub: 'Full section, real time limit, 75% to pass', icon: '🎓' },
   { href: 'mini', title: 'Mini Exam', sub: '30 / 30 / 18 questions, same pace as the exam', icon: '⏱️' },
-  { href: 'topics', title: 'Topic Questions', sub: 'Study a topic, then take its final test', icon: '🎯' },
+  { href: 'topics', title: 'Topic Questions', sub: 'Take a topic test, theory below', icon: '🎯' },
   { href: 'learn', title: 'Easy Explanation of Topics', sub: 'Simple explanations with examples', icon: '💡' },
   { href: 'history', title: 'Your History', sub: 'Attempts, weak topics, mistakes, progress', icon: '📈' },
 ];
