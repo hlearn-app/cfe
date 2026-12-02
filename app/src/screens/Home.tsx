@@ -1,6 +1,7 @@
 import { loadSession } from '../data/storage';
 import { QUESTIONS } from '../data/questions';
 import { useAuth } from '../auth/Auth';
+import { LangToggle } from '../components/LangToggle';
 
 const MENU = [
   { href: 'exam', title: 'Exam Simulation', sub: 'Full section, real time limit, 75% to pass', icon: '🎓' },
@@ -47,6 +48,7 @@ export function Home() {
             </a>
           ))}
         </nav>
+        <LangToggle />
         <p className="muted center small">{QUESTIONS.length} questions in the bank</p>
       </main>
     </div>

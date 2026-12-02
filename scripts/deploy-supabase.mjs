@@ -61,13 +61,19 @@ async function check() {
 
 async function db() {
   const [{ exists }] = await sql(`select to_regclass('public.profiles') is not null as exists`);
+  const dir = join(root, 'supabase/migrations');
+  const files = readdirSync(dir).filter((f) => f.endsWith('.sql')).sort();
   if (exists) {
-    console.log('Database: già creato, salto.');
-    return;
+    console.log('Database: già creato.');
+  } else {
+    await sql(readFileSync(join(dir, files[0]), 'utf8'));
+    console.log('Database: tabelle, regole di sicurezza, trigger e controllo ogni 15 min creati.');
   }
-  const migration = readFileSync(join(root, 'supabase/migrations/20261202000000_init.sql'), 'utf8');
-  await sql(migration);
-  console.log('Database: tabelle, regole di sicurezza, trigger e controllo ogni 15 min creati.');
+  // Later migrations are idempotent and are (re)applied every time.
+  for (const f of files.slice(1)) {
+    await sql(readFileSync(join(dir, f), 'utf8'));
+    console.log(`Database: ${f} applicato.`);
+  }
 }
 
 function walk(dir) {

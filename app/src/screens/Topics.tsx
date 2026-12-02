@@ -2,20 +2,23 @@ import { Page } from '../components/Layout';
 import { Markdown } from '../components/Markdown';
 import { SECTIONS, chaptersOf, chapterById, sectionById } from '../data/syllabus';
 import { questionsOfChapter, shuffle } from '../data/questions';
-import { explanationOf } from '../data/explanations';
+import { explanationOf, useExplLang } from '../data/explanations';
 import { saveSession, loadSession } from '../data/storage';
 import { go } from '../router';
+import { LangToggle } from '../components/LangToggle';
 
 export function ChapterList({ base, title }: { base: 'topics' | 'learn'; title: string }) {
+  const lang = useExplLang();
   return (
     <Page title={title} back="">
+      <LangToggle />
       {SECTIONS.map((s) => (
         <section key={s.id}>
           <h2 className="section-title">{s.title}</h2>
           <div className="list">
             {chaptersOf(s.id).map((ch) => {
               const n = questionsOfChapter(ch.id).length;
-              const has = !!explanationOf(ch.id);
+              const has = !!explanationOf(ch.id, lang);
               return (
                 <a key={ch.id} className="card row" href={`#/${base}/${ch.id}`}>
                   <span>
@@ -54,10 +57,11 @@ export function startTopicTest(chapterId: string) {
 }
 
 export function Learn({ chapterId, withTest }: { chapterId: string; withTest?: boolean }) {
+  const lang = useExplLang();
   const ch = chapterById(chapterId);
   const base = withTest ? 'topics' : 'learn';
   if (!ch) return <Page title="Topic" back={base}>Unknown topic.</Page>;
-  const text = explanationOf(ch.id);
+  const text = explanationOf(ch.id, lang);
   const n = questionsOfChapter(ch.id).length;
 
   return (
@@ -65,7 +69,12 @@ export function Learn({ chapterId, withTest }: { chapterId: string; withTest?: b
       <p className="muted small">
         {sectionById(ch.section)?.title} · Workbook p. {ch.wbPage}
       </p>
-      {text ? <Markdown text={text} /> : <p className="note">La spiegazione di questo tema non è ancora pronta.</p>}
+      <LangToggle label={false} />
+      {text ? (
+        <Markdown text={text} />
+      ) : (
+        <p className="note">{lang === 'az' ? 'Bu mövzunun izahı hələ hazır deyil.' : 'La spiegazione di questo tema non è ancora pronta.'}</p>
+      )}
       {withTest && (
         <div className="card final-test">
           <h3>Final test</h3>

@@ -58,7 +58,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
       setState('out');
       return;
     }
-    const [qs, ex] = await Promise.all([supabase.from('questions').select('*'), supabase.from('explanations').select('chapter, body')]);
+    const [qs, ex] = await Promise.all([supabase.from('questions').select('*'), supabase.from('explanations').select('chapter, lang, body')]);
     if (qs.error || ex.error) {
       setNotice({ kind: 'err', text: 'Could not load the content. Check your connection and try again.' });
       setState('out');

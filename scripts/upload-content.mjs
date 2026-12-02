@@ -74,23 +74,31 @@ if (stale.length) {
 console.log(`Questions: ${rows.length} uploaded, ${stale.length} removed`);
 
 // ---- explanations
-const dir = join(root, 'content/explanations');
-const files = readdirSync(dir).filter((f) => f.endsWith('.md'));
+// content/explanations/<lang>/<chapterId>.md  (lang: it = Italian, az = Azerbaijani)
+const LANGS = ['it', 'az'];
 const exp = [];
-for (const f of files) {
-  const chapter = f.replace(/\.md$/, '');
-  if (!chapterIds.has(chapter)) {
-    console.warn(`Skipping ${f}: unknown chapter id`);
-    continue;
+for (const lang of LANGS) {
+  const dir = join(root, 'content/explanations', lang);
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+    const chapter = f.replace(/\.md$/, '');
+    if (!chapterIds.has(chapter)) {
+      console.warn(`Skipping ${lang}/${f}: unknown chapter id`);
+      continue;
+    }
+    exp.push({ chapter, lang, body: readFileSync(join(dir, f), 'utf8'), updated_at: new Date().toISOString() });
   }
-  exp.push({ chapter, body: readFileSync(join(dir, f), 'utf8'), updated_at: new Date().toISOString() });
 }
 if (exp.length) {
-  const { error } = await db.from('explanations').upsert(exp);
+  const { error } = await db.from('explanations').upsert(exp, { onConflict: 'chapter,lang' });
   if (error) throw error;
 }
-const keep = new Set(exp.map((e) => e.chapter));
-const { data: existingExp } = await db.from('explanations').select('chapter');
-const staleExp = (existingExp ?? []).map((r) => r.chapter).filter((c) => !keep.has(c));
-if (staleExp.length) await db.from('explanations').delete().in('chapter', staleExp);
-console.log(`Explanations: ${exp.length} uploaded, ${staleExp.length} removed`);
+const keep = new Set(exp.map((e) => `${e.chapter}|${e.lang}`));
+const { data: existingExp, error: expErr } = await db.from('explanations').select('chapter, lang');
+if (expErr) throw expErr;
+const staleExp = (existingExp ?? []).filter((r) => !keep.has(`${r.chapter}|${r.lang}`));
+for (const r of staleExp) await db.from('explanations').delete().eq('chapter', r.chapter).eq('lang', r.lang);
+const count = (l) => exp.filter((e) => e.lang === l).length;
+console.log(`Explanations: ${LANGS.map((l) => `${l} ${count(l)}`).join(', ')} uploaded, ${staleExp.length} removed`);
+const missing = [...chapterIds].filter((c) => LANGS.some((l) => !keep.has(`${c}|${l}`)));
+if (missing.length) console.log(`Still missing (in at least one language): ${missing.length} chapters`);
