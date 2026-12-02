@@ -11,3 +11,5 @@ supabase/.branches/
 node_modules/
 dist/
 *.log
+
+questions/
