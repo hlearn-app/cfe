@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Page, pct, fmtTime } from '../components/Layout';
 import { loadHistory, type Attempt } from '../data/storage';
-import { questionById } from '../data/questions';
+import { questionById, whyOf } from '../data/questions';
+import { useExplLang } from '../data/explanations';
+import { LangToggle } from '../components/LangToggle';
 import { chapterById, sectionById, PASS_MARK } from '../data/syllabus';
 
 export const MODE_LABEL = { exam: 'Exam Simulation', mini: 'Mini Exam', topic: 'Topic test', review: 'Review mistakes' } as const;
@@ -12,6 +14,7 @@ export function attemptWhere(a: Attempt) {
 
 export function Result({ attemptId }: { attemptId?: string }) {
   const a = loadHistory().find((x) => x.id === attemptId);
+  const lang = useExplLang();
   const [filter, setFilter] = useState<'all' | 'wrong'>('wrong');
   if (!a) return <Page title="Result" back="history">Attempt not found.</Page>;
 
@@ -70,6 +73,7 @@ export function Result({ attemptId }: { attemptId?: string }) {
             </button>
           </div>
         </div>
+        <LangToggle />
         {list.length === 0 && <p className="muted">No wrong answers. 🎉</p>}
         {list.map(({ r, i }) => {
           const q = questionById(r.qid);
@@ -89,7 +93,7 @@ export function Result({ attemptId }: { attemptId?: string }) {
                   Correct: <strong>{L(q.answer) + q.options[q.answer]}</strong>
                 </p>
               )}
-              {q.why && <p className="small">{q.why}</p>}
+              {q.why && <p className="small">{whyOf(q, lang)}</p>}
               {q.ref && <p className="muted small">📖 {q.ref}</p>}
               {q.uncertain && <p className="unverified small">⚠ Answer not verified on official sources</p>}
             </div>

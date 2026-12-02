@@ -28,7 +28,10 @@ export interface Question {
   options: string[];
   /** Index of the correct option */
   answer: number;
+  /** Italian explanation */
   why?: string;
+  /** Azerbaijani explanation */
+  why_az?: string;
   ref?: string;
   /** true when the materials did not clearly settle the answer */
   uncertain?: boolean;
@@ -39,6 +42,9 @@ export let QUESTIONS: Question[] = [];
 export const setQuestions = (qs: Question[]) => {
   QUESTIONS = qs;
 };
+
+/** The question's explanation in the chosen language (falls back to Italian). */
+export const whyOf = (q: Question, lang: 'it' | 'az') => (lang === 'az' ? q.why_az || q.why : q.why);
 
 export const sectionOfQuestion = (q: Question): SectionId | undefined => chapterById(q.chapter)?.section;
 

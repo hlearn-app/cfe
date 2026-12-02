@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Page, fmtTime } from '../components/Layout';
-import { questionById } from '../data/questions';
+import { questionById, whyOf } from '../data/questions';
+import { useExplLang } from '../data/explanations';
+import { LangToggle } from '../components/LangToggle';
 import { chapterById, sectionById, PASS_MARK } from '../data/syllabus';
 import { loadSession, saveSession, saveAttempt, type ActiveSession, type Attempt } from '../data/storage';
 import { go, replace } from '../router';
@@ -8,6 +10,7 @@ import { go, replace } from '../router';
 const TITLES = { exam: 'Exam Simulation', mini: 'Mini Exam', topic: 'Final Test', review: 'Review Mistakes' };
 
 export function Quiz() {
+  const lang = useExplLang();
   const [s, setS] = useState<ActiveSession | null>(loadSession);
   const [now, setNow] = useState(Date.now());
   const [showGrid, setShowGrid] = useState(false);
@@ -161,7 +164,12 @@ export function Quiz() {
           {instant && checked && (
             <div className={'feedback ' + (chosen === q.answer ? 'ok' : 'ko')}>
               <strong>{chosen === q.answer ? 'Correct ✓' : `Wrong ✗ — correct answer: ${q.type === 'mc' ? String.fromCharCode(65 + q.answer) + '. ' : ''}${q.options[q.answer]}`}</strong>
-              {q.why && <p>{q.why}</p>}
+              {q.why && (
+                <>
+                  <LangToggle label={false} />
+                  <p>{whyOf(q, lang)}</p>
+                </>
+              )}
               {q.ref && <p className="muted small">📖 {q.ref}</p>}
               {q.uncertain && <p className="unverified small">⚠ Answer not verified on official sources</p>}
             </div>

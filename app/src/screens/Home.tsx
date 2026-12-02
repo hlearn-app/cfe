@@ -26,6 +26,7 @@ export function Home() {
         <p>Certified Fraud Examiner · 2026 exam</p>
       </header>
       <main>
+        <LangToggle />
         {active && (
           <a className="resume card" href="#/quiz">
             <strong>Resume your {active.mode === 'mini' ? 'Mini Exam' : active.mode === 'exam' ? 'Exam Simulation' : 'test'}</strong>
@@ -48,7 +49,6 @@ export function Home() {
             </a>
           ))}
         </nav>
-        <LangToggle />
         <p className="muted center small">{QUESTIONS.length} questions in the bank</p>
       </main>
     </div>

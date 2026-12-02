@@ -56,6 +56,7 @@ const rows = questions.map((q) => ({
   options: q.options,
   answer: q.answer,
   why: q.why ?? null,
+  why_az: q.why_az ?? null,
   ref: q.ref ?? null,
   uncertain: !!q.uncertain,
 }));
